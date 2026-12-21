@@ -124,7 +124,15 @@ function renderPedidoV3Premium_(id, pedido, manifest, internal) {
   rows += '<p style="margin:24px 0 5px;font:10px Arial;letter-spacing:1.6px;color:#d6ae68;">REFERENCIA DE TU PEDIDO</p>' +
     '<p style="margin:0;font:700 15px/1.5 Arial;color:#fff7e9;word-break:break-all;">' + escapeHtml_(id) + '</p></td></tr>';
   rows += '<tr><td class="tk-gutter" style="padding:24px;">' + emailV3Paragraph_(count + (count === 1 ? ' artículo' : ' artículos') + ' · ' + units + (units === 1 ? ' unidad' : ' unidades'), 'font-size:12px;font-weight:700;color:#927047;letter-spacing:.5px;') + '</td></tr>';
-  if (internal) rows += emailV3Contact_(pedido, true);
+  if (internal) {
+    rows += emailV3Contact_(pedido, true);
+    const authorized = pedido.control.autoriza_publicacion_resultado === true;
+    rows += emailV3Card_(emailV3Heading_('Autorización de publicación') +
+      emailV3Paragraph_(authorized ? 'SÍ, AUTORIZADA' : 'NO AUTORIZADA',
+        'font-size:24px;font-weight:700;margin-bottom:8px;color:' + (authorized ? '#247447' : '#ad3030') + ';') +
+      emailV3Paragraph_(authorized ? 'Uso promocional del producto terminado, excepto imágenes de menores de edad.' :
+        'No publicar fotografías del producto terminado con fines promocionales.', 'font-size:13px;'));
+  }
   pedido.articulos.forEach(function (item, n) { rows += emailV3Article_(item, manifest.articulos[n], internal); });
   rows += emailV3Delivery_(pedido);
   let totals = emailV3Heading_('Resumen del pedido') + emailV3Table_(emailV3Row_('Productos', formatearEuros_(pedido.totales.producto_eur)) + emailV3Row_('Entrega', textoPrecioEntrega_(pedido.entrega)));
@@ -140,8 +148,8 @@ function renderPedidoV3Premium_(id, pedido, manifest, internal) {
   }
   let notes = '';
   if (pedido.mensaje_cliente) notes += emailV3Heading_('Tus observaciones') + emailV3Paragraph_(pedido.mensaje_cliente, 'margin-bottom:16px;white-space:pre-line;');
-  notes += emailV3Paragraph_('Publicación del resultado: ' + (pedido.control.autoriza_publicacion_resultado ? 'autorizada, excepto imágenes de menores de edad.' : 'no autorizada.'), 'font-size:12px;');
-  rows += emailV3Card_(notes);
+  if (!internal) notes += emailV3Paragraph_('Publicación del resultado: ' + (pedido.control.autoriza_publicacion_resultado ? 'autorizada, excepto imágenes de menores de edad.' : 'no autorizada.'), 'font-size:12px;');
+  if (notes) rows += emailV3Card_(notes);
   rows += '<tr><td align="center" class="tk-gutter" style="padding:12px 24px 30px;">' + emailV3Paragraph_(internal ? 'Originales adjuntos y accesos a Drive dentro de cada pieza.' : '¿Quieres añadir algún detalle? Responde a este correo.', 'font-size:12px;margin-bottom:20px;') +
     '<p style="margin:0 0 7px;font:23px Georgia,serif;color:#3c2b1d;">Takara 3D</p>' + emailV3Paragraph_('Convertimos tus recuerdos en luz.', 'font-size:12px;') +
     '<p style="margin:12px 0 0;font:12px Arial;"><a href="https://takara3d.es" style="color:#96703a;text-decoration:none;">takara3d.es</a></p></td></tr>';

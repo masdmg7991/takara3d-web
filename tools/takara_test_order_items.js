@@ -83,6 +83,22 @@ function fixture(kinds = ["caja"]) {
     control: { consiente_gestion_datos: true, declara_derechos_y_autoriza_revision_imagen: true, autoriza_publicacion_resultado: false } };
 }
 function run() {
+  for (const [value, authorized] of [[true, true], [false, false], [undefined, false], ["true", false], [1, false]]) {
+    const server = createHarness(), payload = fixture(["vertical", "caja"]);
+    payload.control.autoriza_publicacion_resultado = value;
+    assert.equal(server.submit(payload).ok, true);
+    const [internal, customer] = server.emails;
+    const label = authorized ? "S\u00cd, AUTORIZADA" : "NO AUTORIZADA";
+    assert.ok(internal.htmlBody.includes(label));
+    assert.ok(internal.htmlBody.includes("Autorizaci\u00f3n de publicaci\u00f3n"));
+    assert.ok(internal.htmlBody.includes("font-size:24px;font-weight:700"));
+    assert.equal(internal.htmlBody.includes("Publicaci\u00f3n del resultado:"), false);
+    assert.ok(!customer.htmlBody.includes("Autorizaci\u00f3n de publicaci\u00f3n"));
+    assert.ok(customer.htmlBody.includes("Publicaci\u00f3n del resultado: " +
+      (authorized ? "autorizada, excepto im\u00e1genes de menores de edad." : "no autorizada.")));
+    assert.ok(internal.body.includes(authorized ? "Autorizada, excepto im\u00e1genes de menores" : "No autorizada"));
+    if (authorized) assert.ok(internal.htmlBody.includes("excepto im\u00e1genes de menores de edad"));
+  }
   for (const kinds of [["caja"], ["vertical", "caja"], ["caja", "caja", "vertical", "horizontal"], Array(20).fill("caja")]) {
     const server = createHarness(), payload = fixture(kinds), result = server.submit(payload);
     assert.equal(result.ok, true, result.error); assert.equal(server.emails.length, 2);

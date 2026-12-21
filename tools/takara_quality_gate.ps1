@@ -227,9 +227,9 @@ if ($env:TAKARA_PLAYWRIGHT_MODULE) {
 } else {
     Warn "QA grafica no ejecutada: configura TAKARA_PLAYWRIGHT_MODULE antes de prepush"
 }
-$ErrorActionPreference = $Old3DErrorActionPreference
 node (Join-Path $PSScriptRoot "takara_test_order_items.js") 2>&1 | ForEach-Object { Log-Line $_ }
 if ($LASTEXITCODE -eq 0) { Ok "Pedido V3, archivos por cara, correos e idempotencia" } else { Err "Fallo contrato de pedidos por artículos" }
+$ErrorActionPreference = $Old3DErrorActionPreference
 
 if (Test-Path $PedidoPath) {
     $PedidoText = Read-Utf8 $PedidoPath
