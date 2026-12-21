@@ -7,6 +7,7 @@ const ROOT = path.resolve(__dirname, "..");
 const APP = path.join(ROOT, "apps-script", "takara-pedidos-web");
 const code = fs.readFileSync(path.join(APP, "Code.gs"), "utf8");
 const idempotency = fs.readFileSync(path.join(APP, "OrderIdempotency.gs"), "utf8");
+const browserTransport = fs.readFileSync(path.join(APP, "OrderBrowserTransport.gs"), "utf8");
 let checks = 0;
 
 function ok(condition, message) {
@@ -178,6 +179,7 @@ function createHarness(initialPayload) {
 
   vm.createContext(context);
   vm.runInContext(idempotency, context, { filename: "OrderIdempotency.gs" });
+  vm.runInContext(extractFunction(browserTransport, "classifyPublicOrderError_"), context, { filename: "OrderBrowserTransport.gs" });
   vm.runInContext(extractFunction(code, "doPost"), context, { filename: "doPost.js" });
 
   return {

@@ -48,7 +48,15 @@ const TAKARA_STORE_ADMIN_DEPLOYMENT_BOUNDARY_VERSION =
 function getStoreAdminUiDeploymentOutput_() {
   requireStoreAdminAccess_();
 
-  return HtmlService
-    .createHtmlOutputFromFile("StoreAdminUi")
-    .setTitle("Takara · Store Admin");
+  return renderStoreAdminPage_("StoreAdminUi", "Takara · Store Admin");
+}
+
+// Central navigation authority; templates never hardcode endpoint URLs.
+const TAKARA_STORE_ADMIN_NAV_URL = "https://script.google.com/macros/s/AKfycbzdrgKXZ0NbRWgx4huEi80K5MIEu3ytX217yEf6H5mQXK03-KN5W1NlMPD7W614tZ03-Q/exec";
+
+// Private helper: called only after the owner authorization boundary.
+function renderStoreAdminPage_(file, title) {
+  const template = HtmlService.createTemplateFromFile(file);
+  template.adminBaseUrl = TAKARA_STORE_ADMIN_NAV_URL;
+  return template.evaluate().setTitle(title);
 }

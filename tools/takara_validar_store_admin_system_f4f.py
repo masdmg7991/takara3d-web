@@ -98,15 +98,17 @@ def main() -> int:
 
     require(
         deployment.index("requireStoreAdminAccess_();")
-        < deployment.index('createHtmlOutputFromFile("StoreAdminUi")'),
+        < deployment.index('renderStoreAdminPage_("StoreAdminUi",'),
         "Deployment autoriza antes de HtmlService",
     )
     require(
-        'createHtmlOutputFromFile("StoreAdminUi")' in deployment,
+        'renderStoreAdminPage_("StoreAdminUi",' in deployment
+        and "createTemplateFromFile(file)" in bridge
+        and "template.adminBaseUrl = TAKARA_STORE_ADMIN_NAV_URL" in bridge,
         "Deployment sirve StoreAdminUi canónica",
     )
     require(
-        '.setTitle("Takara · Store Admin")' in deployment,
+        '"Takara · Store Admin"' in deployment and "template.evaluate().setTitle(title)" in bridge,
         "Deployment fija título Admin",
     )
 

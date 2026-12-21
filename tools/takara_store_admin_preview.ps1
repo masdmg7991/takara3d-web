@@ -114,6 +114,8 @@ $html = [IO.File]::ReadAllText(
   [Text.Encoding]::UTF8
 )
 
+$html = $html.Replace('<?= adminBaseUrl ?>', '#')
+
 $headIndex = $html.IndexOf(
   "</head>",
   [StringComparison]::OrdinalIgnoreCase
@@ -153,7 +155,7 @@ if ($ValidateOnly) {
 
   if (
     $generated.IndexOf(
-      "<h1>Store Admin</h1>",
+      "<h1>Tiendas colaboradoras</h1>",
       [StringComparison]::Ordinal
     ) -lt 0
   ) {

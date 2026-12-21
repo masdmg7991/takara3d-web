@@ -612,20 +612,91 @@
         flex: 1 1 100%;
       }
     }
+    /* Shared visual language with the private analytics page. Store actions stay unchanged. */
+    :root{--bg:#f5f5ef;--ink:#1e332d;--muted:#6e8173;--line:#e2e8dd;--soft:#eaf1e6;--focus:#427c62;--shadow:0 10px 27px #28463a08}
+    body{background:var(--bg)}
+    .admin-layout{display:grid;grid-template-columns:244px minmax(0,1fr);min-height:100vh}
+    .admin-side{background:#173b34;color:#fff;padding:31px 21px;display:flex;flex-direction:column;gap:35px}
+    .admin-brand{display:flex;gap:12px;align-items:center;font-weight:850;font-size:20px;letter-spacing:-.04em}
+    .admin-logo{width:37px;height:37px;border-radius:12px;background:#d4ee77;display:grid;place-items:center;color:#173b34;font-size:21px}
+    .admin-nav-label{color:#a8c2b6;text-transform:uppercase;letter-spacing:.17em;font-size:10px;font-weight:750;margin:0 0 12px 12px}
+    .admin-nav{display:flex;flex-direction:column;gap:7px}.admin-nav a{text-decoration:none;display:flex;align-items:center;gap:11px;padding:12px 13px;border-radius:12px;font-size:14px;font-weight:650;color:#c9ddd2}
+    .admin-nav a[aria-current="page"],.admin-nav a:hover{background:#2b574b;color:#fff}
+    .admin-side-foot{margin-top:auto;border-top:1px solid #41665a;padding:20px 11px 0;color:#b3c8bd;font-size:12px;line-height:1.55}
+    .shell{width:100%;max-width:1600px;padding:35px clamp(18px,4vw,58px) 56px;display:flex;flex-direction:column;min-width:0}
+    .topbar{order:0;margin-bottom:28px}.topbar h1{color:#173b34;font-size:clamp(30px,3.4vw,47px);letter-spacing:-.055em}.subtitle{font-size:14px;color:#67786d;max-width:630px}.eyebrow{color:#75877b;font-size:11px;letter-spacing:.17em}
+    .mode{border-color:#d7e6cf;background:#eaf1e6;color:#35614a;border-radius:11px;font-size:11px;padding:10px 13px}
+    .preview-note{order:1}.stats{order:2;gap:15px;margin-bottom:17px}.workspace{order:3;margin-bottom:17px}
+    .panel,.stat{border-color:#e3e7de;border-radius:19px;box-shadow:var(--shadow)}.stat{min-height:140px;padding:23px;position:relative;overflow:hidden}.stat:after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;right:-53px;top:-59px;background:#eaf1df}.stat:nth-child(2):after{background:#e5f0eb}.stat:nth-child(3):after{background:#f4eee0}.stat-label{color:#667b6d;text-transform:none;letter-spacing:0;font-size:13px}.stat-value{font-size:43px;color:#1e332d;font-variant-numeric:tabular-nums;letter-spacing:-.05em}
+    .toolbar{gap:9px;flex-wrap:wrap;padding:17px}.search{flex:1 1 220px;width:auto;background:#fbfcf9;border-color:#dbe2d8}.search:focus{border-color:#668f75;box-shadow:0 0 0 3px #668f7526}.primary{background:#173b34;border-color:#173b34}.primary:hover{background:#285647;opacity:1}.secondary,.refresh{border-color:#d7ded4;color:#214238}.secondary:hover,.refresh:hover{background:#f9fbf4}.store-row{padding:17px 19px}.store-row:hover,.store-row[aria-current="true"]{background:#eff5eb}.store-row[aria-current="true"]{box-shadow:inset 3px 0 #4f8c69}.store-name{color:#234638}.status-active{background:#e8f4e7;color:#276042}.detail-head{background:#fbfcf9}.detail-title{color:#234638}.detail-section-title{color:#234638}
+    @media(max-width:1100px){.admin-layout{grid-template-columns:1fr}.admin-side{padding:15px 22px;flex-direction:row;align-items:center;justify-content:space-between;gap:12px}.admin-side-foot,.admin-nav-label{display:none}.admin-nav{flex-direction:row}.admin-nav a{padding:9px 11px}.shell{padding-top:27px}}
+    @media(max-width:760px){.admin-brand{font-size:17px}.admin-nav a{font-size:12px}.topbar{gap:12px}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stat{min-height:110px;padding:14px}.stat-value{font-size:32px}.workspace{grid-template-columns:1fr}.toolbar .search{flex-basis:100%}.toolbar button{flex:1 1 auto}}
+    @media(max-width:440px){.admin-side{padding:13px}.admin-brand span:last-child{display:none}.shell{padding-left:18px;padding-right:18px}.stat-label{font-size:11px;position:relative;z-index:1}.stat:after{width:70px;height:70px;right:-37px;top:-36px}.stat-value{font-size:27px}.toolbar button{font-size:12px;padding:10px 8px}}
+    /* The directory is the primary task; keep the detail large enough to edit comfortably. */
+    .topbar{margin-bottom:20px}
+    .stats{gap:10px;margin-bottom:14px}
+    .stat{min-height:96px;padding:16px 20px}
+    .stat:after{width:92px;height:92px;right:-42px;top:-44px}
+    .stat-value{font-size:34px;margin-top:2px}
+    .workspace{grid-template-columns:minmax(300px,.82fr) minmax(0,1.18fr);gap:14px}
+    .list-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:19px 20px 13px}
+    .list-head h2{display:flex;align-items:center;gap:10px;margin:0;color:#173b34;font-size:21px;letter-spacing:-.03em}
+    .list-eyebrow{margin:0 0 3px;color:#718577;font-size:10px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+    .list-count{border-radius:999px;background:#edf3e8;padding:4px 8px;color:#496c54;font-size:11px;font-weight:800;letter-spacing:0}
+    .list-head .primary{white-space:nowrap}
+    .toolbar{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:0 20px 14px;border-bottom:0}
+    .toolbar .search{width:100%;min-width:0}
+    .toolbar-actions{display:flex;flex-wrap:wrap;gap:8px}
+    .toolbar-actions button{font-size:12px;padding:9px 11px}
+    .store-filters{display:flex;gap:6px;padding:0 20px 14px;border-bottom:1px solid var(--line)}
+    .store-filter{border:1px solid transparent;border-radius:999px;background:transparent;color:#61796b;padding:7px 12px;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+    .store-filter:hover{background:#eef4eb}
+    .store-filter[aria-pressed="true"]{border-color:#cfe0ce;background:#eaf3e8;color:#214d39}
+    .store-filter:focus-visible,.store-row:focus-visible,.toolbar button:focus-visible,.list-head button:focus-visible{outline:3px solid #88af8e;outline-offset:2px}
+    .list-status{margin:0;padding:9px 20px;border-bottom:1px solid var(--line);background:#f3f7f0;color:#42674d;font-size:12px;font-weight:700}
+    .list-status[data-error="true"]{background:#fff3ed;color:#974937}
+    .list-status[hidden]{display:none}
+    .store-list{min-height:0;max-height:min(65vh,660px)}
+    .store-row{align-items:center}
+    .store-meta{overflow-wrap:anywhere}
+    .detail{top:12px;scroll-margin-top:12px}
+    @media(max-width:760px){
+      .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+      .stat{min-height:82px;padding:12px 13px}
+      .stat-value{font-size:28px}
+      .workspace{grid-template-columns:1fr}
+      .store-list{max-height:none}
+      .list-head{padding:16px 16px 12px}
+      .toolbar{padding:0 16px 12px}
+      .store-filters{padding:0 16px 12px}
+      .toolbar-actions button{flex:0 1 auto}
+    }
+    @media(max-width:440px){
+      .topbar{margin-bottom:17px}
+      .topbar h1{font-size:29px}
+      .subtitle{font-size:13px}
+      .stat-label{font-size:11px}
+      .stat-value{font-size:26px}
+      .list-head h2{font-size:19px}
+      .list-head .primary{font-size:12px;padding:10px}
+    }
   </style>
 </head>
 <body>
+  <div class="admin-layout">
+    <div class="admin-side">
+      <div class="admin-brand"><span class="admin-logo" aria-hidden="true">T</span><span>Takara 3D</span></div>
+      <div><p class="admin-nav-label">Panel privado</p><nav class="admin-nav" aria-label="Navegación"><a aria-current="page" href="<?= adminBaseUrl ?>?route=store-admin" target="_top">▦ &nbsp; Tiendas</a><a href="<?= adminBaseUrl ?>?route=store-analytics" target="_top">◫ &nbsp; Estadísticas</a></nav></div>
+      <div class="admin-side-foot">Gestiona las tiendas colaboradoras y consulta sus visitas desde el mismo espacio.</div>
+    </div>
   <main class="shell">
     <header class="topbar">
       <div>
         <p class="eyebrow">Takara · canal Store</p>
-        <h1>Store Admin</h1>
-        <p class="subtitle">
-          Gestión privada de tiendas colaboradoras. Crear, editar y gestionar
-          ACTIVE/INACTIVE están habilitados sobre las autoridades Store.
-        </p>
+        <h1>Tiendas colaboradoras</h1>
+        <p class="subtitle">Crea y gestiona tus tiendas colaboradoras desde un solo lugar.</p>
       </div>
-      <div class="mode" aria-label="Modo actual">GESTIÓN COMPLETA STORE</div>
+      <div class="mode" aria-label="Modo actual">GESTIÓN DE TIENDAS</div>
     </header>
 
     <p id="preview-note" class="preview-note" role="status">
@@ -634,33 +705,44 @@
 
     <section class="stats" aria-label="Resumen de tiendas">
       <article class="stat">
-        <div class="stat-label">Total</div>
+        <div class="stat-label">Tiendas en total</div>
         <div id="stat-total" class="stat-value">—</div>
       </article>
       <article class="stat">
-        <div class="stat-label">Active</div>
+        <div class="stat-label">Activas</div>
         <div id="stat-active" class="stat-value">—</div>
       </article>
       <article class="stat">
-        <div class="stat-label">Inactive</div>
+        <div class="stat-label">Inactivas</div>
         <div id="stat-inactive" class="stat-value">—</div>
       </article>
     </section>
 
     <section class="workspace">
       <section class="panel" aria-label="Listado de tiendas">
+        <div class="list-head">
+          <div><p class="list-eyebrow">Directorio</p><h2>Tiendas <span id="list-count" class="list-count">—</span></h2></div>
+          <button id="new-store" class="primary" type="button">+ Nueva tienda</button>
+        </div>
         <div class="toolbar">
           <input
             id="search"
             class="search"
             type="search"
             autocomplete="off"
-            placeholder="Buscar por tienda, Store ID, ciudad…"
+            placeholder="Buscar por nombre, ciudad o enlace…"
             aria-label="Buscar tiendas">
-          <button id="new-store" class="primary" type="button">Nueva tienda</button>
-          <button id="backup" class="secondary" type="button">Copia de seguridad</button>
-          <button id="refresh" class="refresh" type="button">Actualizar</button>
+          <div class="toolbar-actions">
+            <button id="refresh" class="refresh" type="button">Actualizar</button>
+            <button id="backup" class="secondary" type="button">Copia de seguridad</button>
+          </div>
         </div>
+        <div class="store-filters" role="group" aria-label="Filtrar tiendas">
+          <button class="store-filter" data-store-filter="all" type="button" aria-pressed="true">Todas</button>
+          <button class="store-filter" data-store-filter="ACTIVE" type="button" aria-pressed="false">Activas</button>
+          <button class="store-filter" data-store-filter="INACTIVE" type="button" aria-pressed="false">Inactivas</button>
+        </div>
+        <p id="list-status" class="list-status" role="status" hidden></p>
         <div id="store-list" class="store-list" aria-live="polite">
           <div class="loading">Cargando tiendas…</div>
         </div>
@@ -675,6 +757,7 @@
       </aside>
     </section>
   </main>
+  </div>
 
   <script>
     (function () {
@@ -702,7 +785,9 @@
         stores: [],
         selectedId: "",
         query: "",
+        filter: "all",
         loading: false,
+        loaded: false,
         editorMode: "",
       };
 
@@ -710,6 +795,9 @@
         list: document.getElementById("store-list"),
         detail: document.getElementById("detail"),
         search: document.getElementById("search"),
+        count: document.getElementById("list-count"),
+        status: document.getElementById("list-status"),
+        filters: Array.from(document.querySelectorAll("[data-store-filter]")),
         refresh: document.getElementById("refresh"),
         backup: document.getElementById("backup"),
         newStore: document.getElementById("new-store"),
@@ -1549,12 +1637,13 @@
 
       function filteredStores() {
         const q = state.query.trim().toLowerCase();
-        if (!q) return state.stores.slice();
-
         return state.stores.filter(function (store) {
+          if (state.filter !== "all" && store.status !== state.filter) return false;
+          if (!q) return true;
           return [
             store.display_name,
             store.store_id,
+            store.store_slug,
             store.status,
             store.city,
             store.province,
@@ -1586,13 +1675,19 @@
             (normalized === "ACTIVE"
               ? "status-active"
               : "status-inactive"),
-          normalized
+          normalized === "ACTIVE" ? "Activa" : "Inactiva"
         );
       }
 
       function renderList() {
         const stores = filteredStores();
         els.list.textContent = "";
+        els.count.textContent = stores.length === state.stores.length
+          ? String(stores.length)
+          : stores.length + " de " + state.stores.length;
+        els.filters.forEach(function (button) {
+          button.setAttribute("aria-pressed", String(button.dataset.storeFilter === state.filter));
+        });
 
         if (!stores.length) {
           els.list.appendChild(
@@ -1600,7 +1695,7 @@
               "div",
               "empty",
               state.stores.length
-                ? "No hay tiendas que coincidan con la búsqueda."
+                ? "No hay tiendas para este filtro o búsqueda."
                 : "No hay tiendas registradas."
             )
           );
@@ -1621,14 +1716,14 @@
             createNode(
               "span",
               "store-meta",
-              store.store_id + " · " + text(store.city)
+              (text(store.city) || "Sin ciudad") + " · " + text(store.store_slug)
             )
           );
 
           button.appendChild(main);
           button.appendChild(statusNode(store.status));
           button.addEventListener("click", function () {
-            selectStore(store.store_id);
+            selectStore(store.store_id, true);
           });
 
           els.list.appendChild(button);
@@ -2091,14 +2186,6 @@
         technical.appendChild(technicalFields);
         els.detail.appendChild(technical);
 
-        els.detail.appendChild(
-          createNode(
-            "div",
-            "footnote",
-            "ACTIVE/INACTIVE se gestiona mediante una operación dedicada. " +
-              "La identidad pública y el historial técnico permanecen protegidos."
-          )
-        );
       }
 
       async function changeStoreLifecycle(store) {
@@ -2203,7 +2290,8 @@
         }
 
         state.stores.sort(function (a, b) {
-          return String(a.store_id).localeCompare(String(b.store_id));
+          return String(a.display_name).localeCompare(String(b.display_name), "es") ||
+            String(a.store_id).localeCompare(String(b.store_id));
         });
 
         state.selectedId = store.store_id;
@@ -2324,33 +2412,41 @@
         );
       }
 
-      async function selectStore(storeId) {
+      function focusDetailOnMobile() {
+        if (!window.matchMedia("(max-width: 760px)").matches) return;
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.requestAnimationFrame(function () {
+          document.querySelector(".detail").scrollIntoView({
+            behavior: reducedMotion ? "auto" : "smooth",
+            block: "start"
+          });
+        });
+      }
+
+      function selectStore(storeId, focusDetail) {
+        const store = state.stores.find(function (item) {
+          return item.store_id === storeId;
+        });
+        if (!store) return;
+        state.editorMode = "";
         state.selectedId = storeId;
         renderList();
-        els.detail.textContent = "";
-        els.detail.appendChild(
-          createNode("div", "loading", "Cargando ficha…")
-        );
-
-        try {
-          const store = await client.getStore(storeId);
-          if (state.selectedId !== storeId) return;
-          renderDetail(store);
-        } catch (error) {
-          if (state.selectedId !== storeId) return;
-          els.detail.textContent = "";
-          els.detail.appendChild(
-            createNode("div", "error", "No se pudo cargar la ficha.")
-          );
-        }
+        renderDetail(store);
+        if (focusDetail) focusDetailOnMobile();
       }
 
       async function load() {
         if (state.loading) return;
         state.loading = true;
         els.refresh.disabled = true;
-        els.list.textContent = "";
-        els.list.appendChild(createNode("div", "loading", "Cargando tiendas…"));
+        els.refresh.textContent = "Actualizando…";
+        els.status.hidden = !state.loaded;
+        els.status.dataset.error = "false";
+        els.status.textContent = "Actualizando tiendas…";
+        if (!state.loaded) {
+          els.list.textContent = "";
+          els.list.appendChild(createNode("div", "loading", "Cargando tiendas…"));
+        }
 
         try {
           const result = await client.bootstrap();
@@ -2364,12 +2460,17 @@
           }
 
           state.stores = result.stores.slice().sort(function (a, b) {
-            return String(a.store_id).localeCompare(String(b.store_id));
+            return String(a.display_name).localeCompare(String(b.display_name), "es") ||
+              String(a.store_id).localeCompare(String(b.store_id));
           });
+          state.loaded = true;
+          els.status.hidden = true;
           renderStats();
           renderList();
 
-          if (
+          if (state.editorMode) {
+            // Keep unsaved form fields intact while the directory refreshes.
+          } else if (
             state.selectedId &&
             state.stores.some(function (store) {
               return store.store_id === state.selectedId;
@@ -2381,20 +2482,33 @@
             renderDetail(null);
           }
         } catch (error) {
-          state.stores = [];
-          state.selectedId = "";
-          renderStats();
-          renderError(error);
-          renderDetail(null);
+          if (state.loaded) {
+            els.status.textContent = "No se pudo actualizar. Se muestran los datos cargados antes.";
+            els.status.dataset.error = "true";
+            els.status.hidden = false;
+          } else {
+            state.stores = [];
+            state.selectedId = "";
+            renderStats();
+            renderError(error);
+            renderDetail(null);
+          }
         } finally {
           state.loading = false;
           els.refresh.disabled = false;
+          els.refresh.textContent = "Actualizar";
         }
       }
 
       els.search.addEventListener("input", function () {
         state.query = els.search.value;
         renderList();
+      });
+      els.filters.forEach(function (button) {
+        button.addEventListener("click", function () {
+          state.filter = button.dataset.storeFilter;
+          renderList();
+        });
       });
       els.refresh.addEventListener("click", load);
       els.backup.addEventListener("click", async function () {
@@ -2430,6 +2544,7 @@
         state.selectedId = "";
         renderList();
         renderStoreForm("create", null);
+        focusDetailOnMobile();
       });
 
       if (isPreviewMode()) {

@@ -78,10 +78,10 @@ const context = {
   Error,
   JSON,
   HtmlService: {
-    createHtmlOutputFromFile(file) {
+    createTemplateFromFile(file) {
       htmlCalls += 1;
       ok(file === "StoreAdminUi", "deployment serves canonical Admin UI file");
-      return htmlOutput;
+      return { evaluate() { ok(this.adminBaseUrl && this.adminBaseUrl.endsWith("/exec"), "navigation authority injected"); return htmlOutput; } };
     },
   },
   storeDomainError_: domainError,
@@ -291,7 +291,7 @@ for (const forbidden of [
 }
 
 ok(
-  bridge.includes('createHtmlOutputFromFile("StoreAdminUi")'),
+  bridge.includes('renderStoreAdminPage_("StoreAdminUi",'),
   "deployment boundary serves canonical file"
 );
 ok(
