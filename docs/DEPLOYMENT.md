@@ -26,9 +26,9 @@ La documentación describe el estado; nunca sustituye esa comprobación live.
 - Servicio: `TAKARA_PEDIDO_WEB_V2`.
 - Script LIVE: `TAKARA_PEDIDOS_WEB_APPS_SCRIPT_V1_21_0_MULTI_PRODUCT`.
 - Script local: `TAKARA_PEDIDOS_WEB_APPS_SCRIPT_V1_21_0_MULTI_PRODUCT` (versión coincidente con LIVE verificado).
-- Deployment PUBLIC: misma URL canónica; versión inmutable 41 registrada en `config/deployment-state.json`. ADMIN conserva su deployment independiente.
+- Deployment PUBLIC: misma URL canónica; versión inmutable 54 registrada en `config/deployment-state.json`. ADMIN conserva su deployment independiente.
 - Estado observado por GET: `online`.
-- Última verificación live registrada: `2026-11-06`.
+- Última verificación live registrada: `2026-12-21`.
 
 La promoción del 2026-11-06 publica pedidos por artículos y el correo premium,
 conservando los contratos V1/V2. El campo `version` del GET conserva la plantilla
@@ -36,6 +36,11 @@ base `TAKARA_PEDIDO_WEB_V2` por compatibilidad; `script` identifica V1.21.0 y
 `payload_versions` anuncia V1, V2 y V3. La plantilla efectiva de cada pedido V3
 es `TAKARA_PEDIDO_WEB_V3`. No se cambia el endpoint ni el deployment ADMIN.
 La versión anterior PUBLIC V1.20.0, inmutable 38, queda disponible para rollback.
+
+La promoción del 2026-12-21 (PUBLIC 54) parte de la versión 53 inmutable:
+solo modifica OrderItemsEmailLayout.gs para destacar el consentimiento de publicación en el correo interno V3. Los otros 38 archivos productivos y el deployment ADMIN se conservan. Rollback inmediato: PUBLIC 53.
+
+La coincidencia del identificador script no implica paridad completa de fuentes. La reconciliación de cambios preexistentes de Admin y estadísticas permanece pendiente de retirar secretos de lectura del código. No desplegar el backend completo desde este repositorio hasta certificar dicha paridad.
 
 ## Contratos activos
 

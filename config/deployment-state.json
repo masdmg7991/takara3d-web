@@ -2,8 +2,8 @@
   "schema_version": "TAKARA_DEPLOYMENT_STATE_V1",
   "endpoint_authority": "assets/js/takara-config.js",
   "live_verification": {
-    "method": "GET canonical endpoint; inspect JSON field script",
-    "verified_on": "2026-11-06"
+    "method": "GET canonical endpoint; inspect JSON field script; verify immutable deployment pointer",
+    "verified_on": "2026-12-21"
   },
   "production": {
     "service": "Takara Pedidos Web",
@@ -15,12 +15,14 @@
       "TAKARA_WEB_ORDER_PAYLOAD_V2",
       "TAKARA_WEB_ORDER_PAYLOAD_V3"
     ],
-    "deployment_version": 41
+    "deployment_version": 54
   },
   "local": {
     "script_version": "TAKARA_PEDIDOS_WEB_APPS_SCRIPT_V1_21_0_MULTI_PRODUCT",
     "status": "version_matches_live",
     "unreleased_features": [],
-    "publication": "production"
+    "publication": "production",
+    "source_parity": "partial_preexisting_backend_drift",
+    "source_parity_notes": "Consent template matches PUBLIC release; other existing analytics and Admin changes pending secure source reconciliation. Do not deploy the full repository backend over production."
   }
 }
