@@ -26,12 +26,12 @@
 
 Desactivar `enabled` o revertir el commit web mediante un nuevo commit. El servicio de visitas puede quedar sin uso; no cambiar Apps Script de pedidos.
 
-## Lectura privada (candidato LAB, pendiente de publicacion)
+## Lectura privada (produccion desde 2026-12-21)
 
 El contador tiene fuente independiente en apps-script/takara-audience-counter.
 No se modifica el contrato publico de captura, sus propiedades historicas,
 la zona Europe/Madrid ni los 30 dias de detalle. PostHog sigue separado.
-La lectura GET/JSONP anterior queda deshabilitada en este candidato.
+La lectura GET/JSONP anterior queda deshabilitada en v8.
 El panel privado llama a getStoreAdminUiCounterSnapshot por google.script.run;
 el servidor comprueba el propietario antes de cualquier acceso a la clave o red,
 y solicita readSnapshot por POST al endpoint fijo del contador. La clave no
@@ -67,3 +67,11 @@ unicos ni protegen por si solas frente a inflado deliberado.
 El deployment antiguo v1 del contador es independiente de la ruta activa;
 no retirarlo sin verificar consumidores. El deployment Admin restringido
 conserva su politica y puntero hasta una promocion expresamente autorizada.
+
+### Estado LIVE 2026-12-21
+
+- Contador v8 y PUBLIC v55 activos; ADMIN v36 intacto.
+- Fuentes inmutables verificadas: 2/2 y 40/40, sin diferencias normalizando finales de linea.
+- Salud HTTP 200 en ambos servicios; lectura sin clave y con clave incorrecta denegadas.
+- El propietario confirma que el panel muestra estadisticas historicas.
+- No se han generado pedidos ni visitas sinteticas. CSV y flujos completos de pedido probados en LAB, no en produccion. No se dispone de una comparacion numerica LIVE antes/despues de los totales.

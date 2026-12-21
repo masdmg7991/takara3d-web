@@ -15,14 +15,14 @@
       "TAKARA_WEB_ORDER_PAYLOAD_V2",
       "TAKARA_WEB_ORDER_PAYLOAD_V3"
     ],
-    "deployment_version": 54
+    "deployment_version": 55
   },
   "local": {
     "script_version": "TAKARA_PEDIDOS_WEB_APPS_SCRIPT_V1_21_0_MULTI_PRODUCT",
     "status": "version_matches_live",
     "unreleased_features": [],
     "publication": "production",
-    "source_parity": "partial_preexisting_backend_drift",
-    "source_parity_notes": "Consent template matches PUBLIC release; other existing analytics and Admin changes pending secure source reconciliation. Do not deploy the full repository backend over production."
+    "source_parity": "verified_public_immutable_sources",
+    "source_parity_notes": "PUBLIC v55 (40 files) and counter v8 (2 files) match verified immutable release sources, normalized line endings. Restricted ADMIN v36 unchanged. Owner panel load confirmed by owner; live order submission not exercised."
   }
 }
