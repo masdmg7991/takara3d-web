@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>Takara · Estadísticas</title>
+  <style>
+    :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#1e332d;background:#f5f5ef;font-synthesis:none}
+    *{box-sizing:border-box}body{margin:0}button,input{font:inherit}button{cursor:pointer}a{color:inherit}
+    .layout{display:grid;grid-template-columns:244px minmax(0,1fr);min-height:100vh}
+    aside{background:#173b34;color:#fff;padding:31px 21px;display:flex;flex-direction:column;gap:35px}
+    .brand{display:flex;gap:12px;align-items:center;font-weight:850;font-size:20px;letter-spacing:-.04em}
+    .logo{width:37px;height:37px;border-radius:12px;background:#d4ee77;display:grid;place-items:center;color:#173b34;font-size:21px}
+    .side-label{color:#a8c2b6;text-transform:uppercase;letter-spacing:.17em;font-size:10px;font-weight:750;margin:0 0 12px 12px}
+    .nav{display:flex;flex-direction:column;gap:7px}.nav a{text-decoration:none;display:flex;align-items:center;gap:11px;padding:12px 13px;border-radius:12px;font-size:14px;font-weight:650;color:#c9ddd2}
+    .nav a.active{background:#2b574b;color:#fff}.nav a:hover{background:#285246;color:#fff}
+    .aside-foot{margin-top:auto;border-top:1px solid #41665a;padding:20px 11px 0;color:#b3c8bd;font-size:12px;line-height:1.55}
+    main{padding:35px clamp(18px,4vw,58px) 56px;max-width:1600px;width:100%;margin:auto}
+    .top{display:flex;align-items:flex-start;justify-content:space-between;gap:22px;flex-wrap:wrap}
+    .eyebrow{text-transform:uppercase;letter-spacing:.17em;color:#75877b;font-size:11px;font-weight:800;margin:0 0 10px}
+    h1{font-size:clamp(30px,3.4vw,47px);letter-spacing:-.055em;line-height:1.04;margin:0 0 12px;color:#173b34}
+    .intro{margin:0;color:#67786d;max-width:650px;line-height:1.6;font-size:14px}
+    .actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:1px solid #d7ded4;border-radius:12px;background:#fff;color:#214238;padding:11px 14px;font-weight:750;display:inline-flex;align-items:center;gap:8px;box-shadow:0 2px 8px #1e332d08;text-decoration:none}
+    .btn:hover{border-color:#9fb7a6;background:#f9fbf4}.btn.primary{background:#173b34;color:#fff;border-color:#173b34}.btn.primary:hover{background:#285647}.btn:disabled{opacity:.55;cursor:wait}
+    .status-line{display:flex;align-items:center;gap:9px;margin:28px 0 15px;color:#64786a;font-size:12px;flex-wrap:wrap}.dot{height:8px;width:8px;border-radius:50%;background:#94c872;box-shadow:0 0 0 4px #94c87225}.dot.error{background:#bf6a48;box-shadow:0 0 0 4px #bf6a4825}
+    .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.card,.panel{background:#fff;border:1px solid #e3e7de;border-radius:19px;box-shadow:0 10px 27px #28463a08}
+    .card{padding:23px;min-height:178px;position:relative;overflow:hidden}.card:after{content:"";position:absolute;width:130px;height:130px;border-radius:50%;right:-58px;top:-60px;background:#eaf1df}.card:nth-child(2):after{background:#e5f0eb}.card:nth-child(3):after{background:#f4eee0}
+    .card-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:#e9f2e1;color:#285747;font-size:18px}.card:nth-child(2) .card-icon{background:#e7f1eb}.card:nth-child(3) .card-icon{background:#f7efdb}
+    .card-label{display:block;margin:17px 0 4px;color:#667b6d;font-size:13px;font-weight:650}.metric{font-variant-numeric:tabular-nums;font-size:clamp(32px,3.2vw,45px);font-weight:850;letter-spacing:-.05em;line-height:1}.card-small{font-size:11px;color:#849186;margin:9px 0 0}
+    .grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(290px,.85fr);gap:16px;margin-top:17px}.panel{padding:24px;min-width:0}.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px}.panel h2{font-size:19px;letter-spacing:-.03em;margin:0;color:#23473b}.panel-sub{font-size:12px;color:#7a897d;margin:7px 0 0;line-height:1.5}
+    .search{width:min(100%,240px);border:1px solid #dbe2d8;border-radius:10px;padding:10px 12px;outline:none;background:#fbfcf9;color:#244137;font-size:13px}.search:focus{border-color:#668f75;box-shadow:0 0 0 3px #668f7526}
+    .row{display:grid;grid-template-columns:minmax(100px,1fr) minmax(100px,2fr) 65px;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid #edf0e9;font-size:13px}.row:last-child{border-bottom:0}.row-name{font-weight:700;overflow-wrap:anywhere}.bar{height:10px;border-radius:999px;background:#eaf0e9;overflow:hidden}.fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#8dc65a,#2f7964);min-width:0}.count{text-align:right;font-weight:800;font-variant-numeric:tabular-nums;color:#275743}.empty{padding:24px 0;color:#7b897c;font-size:13px}
+    .split{display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;padding:12px 0 22px}.donut{width:158px;height:158px;border-radius:50%;background:conic-gradient(#2d715c var(--web-pct,0%),#d5e9a2 0);display:grid;place-items:center;flex:none}.donut-inner{width:115px;height:115px;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center;align-content:center}.donut-inner strong{font-size:26px;letter-spacing:-.05em}.donut-inner span{font-size:11px;color:#829084}.legend{display:grid;gap:14px;min-width:115px}.legend div{font-size:12px;color:#697b6d}.legend strong{display:block;color:#234638;font-size:18px;margin:3px 0 0}.swatch{display:inline-block;width:9px;height:9px;border-radius:3px;background:#2d715c;margin-right:6px}.swatch.store{background:#d5e9a2}
+    .notice{margin-top:17px;background:#eaf1e6;border:1px solid #d6e6cf;border-radius:16px;padding:17px 21px;color:#455d4b;font-size:12px;line-height:1.6}.notice strong{color:#244b3e}
+    .footer{margin-top:20px;color:#8a988b;font-size:11px}.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    .trend-panel{margin-top:17px}.trend-controls{display:flex;gap:9px;flex-wrap:wrap}.trend-controls label{display:grid;gap:5px;color:#74867a;font-size:11px;font-weight:750}.trend-controls select{background:#fbfcf9;border:1px solid #dbe2d8;border-radius:10px;padding:9px 30px 9px 10px;color:#244137;font-size:13px;max-width:210px}
+    .trend-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}.trend-block{min-width:0}.trend-block h3{font-size:14px;margin:0 0 5px;color:#244637}.trend-block p{font-size:11px;color:#879488;margin:0 0 12px;line-height:1.5}.chart-scroll{overflow-x:auto;max-width:100%;padding-bottom:4px}.chart{display:flex;align-items:end;gap:5px;height:190px;min-width:100%}.chart.day-30{min-width:650px}.chart.hour-chart{min-width:520px}.chart-col{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;gap:5px;text-align:center}.chart-bar{width:min(100%,25px);height:var(--h,0%);min-height:2px;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,#8cc565,#317a65)}.chart-col.selected .chart-bar{background:linear-gradient(180deg,#d7e9a5,#87af63)}.chart-label{height:16px;font-size:10px;color:#869488;white-space:nowrap}.trend-note{border-top:1px solid #edf0e9;margin-top:18px;padding-top:14px;color:#859287;font-size:11px;line-height:1.55}
+    @media(max-width:950px){.trend-grid{grid-template-columns:minmax(0,1fr)}}
+    @media(max-width:1100px){.layout{grid-template-columns:1fr}aside{padding:15px 22px;flex-direction:row;align-items:center;justify-content:space-between;gap:12px}.aside-foot,.side-label{display:none}.nav{flex-direction:row}.nav a{padding:9px 11px}main{padding-top:27px}}
+    @media(max-width:760px){.grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.card{min-height:140px}.card-label{margin-top:9px}.brand{font-size:17px}.nav a{font-size:12px}.top .actions{width:100%}.top .btn{flex:1;justify-content:center}.row{grid-template-columns:minmax(90px,1fr) minmax(60px,1fr) 50px;gap:9px}}
+    @media(max-width:440px){aside{padding:13px}.brand span:last-child{display:none}.panel{padding:18px}.card{padding:19px}.actions .btn{font-size:12px;padding:10px}.row{font-size:12px}}
+    @media(prefers-reduced-motion:no-preference){.fill{transition:width .4s ease}.btn{transition:background .15s,border-color .15s}}
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside>
+      <div class="brand"><span class="logo" aria-hidden="true">T</span><span>Takara 3D</span></div>
+      <div><p class="side-label">Panel privado</p><nav class="nav" aria-label="Navegación"><a href="<?= adminBaseUrl ?>?route=store-admin" target="_top">▦ &nbsp; Tiendas</a><a class="active" aria-current="page" href="<?= adminBaseUrl ?>?route=store-analytics" target="_top">◫ &nbsp; Estadísticas</a></nav></div>
+      <div class="aside-foot">Visitas de la web y de las tiendas, en un solo lugar.<br>Datos agregados · sin perfiles de visitantes.</div>
+    </aside>
+    <main>
+      <header class="top">
+        <div><p class="eyebrow">Takara Store / Análisis</p><h1>Visitas de Takara</h1><p class="intro">Una visión clara de cuántas veces se ha abierto la web y cada tienda. Las cifras se acumulan desde que se activó este contador.</p></div>
+        <div class="actions"><button class="btn primary" id="refresh" type="button">↻ &nbsp; Actualizar</button><button class="btn" id="export" type="button" disabled>↓ &nbsp; Descargar CSV</button></div>
+      </header>
+      <p class="status-line" role="status" aria-live="polite"><span id="status-dot" class="dot"></span><span id="status">Cargando visitas…</span><span id="updated"></span></p>
+      <section class="cards" aria-label="Resumen de visitas">
+        <article class="card"><span class="card-icon" aria-hidden="true">◈</span><span class="card-label">Total Takara</span><strong class="metric" id="total">—</strong><p class="card-small">Web y tiendas juntas</p></article>
+        <article class="card"><span class="card-icon" aria-hidden="true">⌂</span><span class="card-label">Web Takara</span><strong class="metric" id="web">—</strong><p class="card-small">Páginas de takara3d.es</p></article>
+        <article class="card"><span class="card-icon" aria-hidden="true">▦</span><span class="card-label">Tiendas</span><strong class="metric" id="stores">—</strong><p class="card-small">Todas las tiendas juntas</p></article>
+      </section>
+      <section class="panel trend-panel" aria-labelledby="trend-title">
+        <div class="panel-head"><div><h2 id="trend-title">Visitas por día y hora</h2><p class="panel-sub">Elige un canal o tienda y consulta cuándo se abrió.</p></div><div class="trend-controls"><label>Mostrar<select id="trend-channel"><option value="total">Todo Takara</option><option value="web">Web Takara</option><option value="stores">Todas las tiendas</option></select></label><label>Período<select id="trend-range"><option value="7">Últimos 7 días</option><option value="30">Últimos 30 días</option></select></label><label>Día para ver horas<select id="trend-day"></select></label></div></div>
+        <div class="trend-grid"><div class="trend-block"><h3>Aperturas por día</h3><p id="day-summary">Cargando desglose…</p><div class="chart-scroll"><div id="day-chart" class="chart" role="img" aria-label="Aperturas por día"></div></div></div><div class="trend-block"><h3>Aperturas por hora</h3><p id="hour-summary">Selecciona un día para ver sus horas.</p><div class="chart-scroll"><div id="hour-chart" class="chart hour-chart" role="img" aria-label="Aperturas por hora"></div></div></div></div>
+        <p class="trend-note" id="trend-note">El detalle por día y hora empieza con las nuevas visitas tras activar esta función. Los totales anteriores permanecen intactos.</p>
+      </section>
+      <div class="grid">
+        <section class="panel" aria-labelledby="store-title"><div class="panel-head"><div><h2 id="store-title">Tiendas colaboradoras</h2><p class="panel-sub">Cada barra representa las visitas de una tienda respecto a la más visitada.</p></div><label><span class="visually-hidden">Buscar tienda</span><input id="search" class="search" type="search" placeholder="Buscar tienda…" autocomplete="off"></label></div><div id="store-list" aria-live="polite"><p class="empty">Cargando tiendas…</p></div></section>
+        <section class="panel" aria-labelledby="split-title"><div class="panel-head"><div><h2 id="split-title">De dónde llegan</h2><p class="panel-sub">Proporción de aperturas entre la web y las tiendas.</p></div></div><div class="split"><div id="donut" class="donut" role="img" aria-label="Distribución entre web y tiendas"><div class="donut-inner"><strong id="percent">—</strong><span>web</span></div></div><div class="legend"><div><span class="swatch"></span> Web <strong id="legend-web">—</strong></div><div><span class="swatch store"></span> Tiendas <strong id="legend-stores">—</strong></div></div></div></section>
+        <section class="panel" aria-labelledby="pages-title"><div class="panel-head"><div><h2 id="pages-title">Páginas de la web</h2><p class="panel-sub">Aperturas de las secciones principales de Takara.</p></div></div><div id="page-list"><p class="empty">Cargando páginas…</p></div></section>
+        <section class="panel" aria-labelledby="meaning-title"><div class="panel-head"><div><h2 id="meaning-title">Cómo leer las cifras</h2><p class="panel-sub">Para interpretar los datos sin confundir visitas con pedidos.</p></div></div><div class="notice" style="margin-top:0"><strong>Una visita es una apertura.</strong> Si alguien recarga una página, vuelve a sumar. No son personas únicas ni pedidos. Un bloqueador de red puede impedir alguna medición.<br><br>El contador nuevo empezó el <span id="started">19 de noviembre de 2026</span>. El histórico anterior de PostHog permanece separado en Store Admin.</div></section>
+      </div>
+      <p class="footer">Panel de solo lectura. Actualiza automáticamente cada minuto mientras está abierto.</p>
+    </main>
+  </div>
+  <script>
+  (function(){
+    'use strict';
+    const $=id=>document.getElementById(id), format=n=>n.toLocaleString('es-ES');
+    const labels={home:'Inicio',products:'Productos',contact:'Contacto',order:'Pedido',qr:'Código QR'};
+    let data=null,counterData=null,storeDirectory=null,directoryError=false,pending=false,requestId=0,timeout=0;
+    function withRegisteredStores(snapshot){
+      if(!storeDirectory)return snapshot;
+      const rows=snapshot.byStore.slice(),known=new Set(rows.map(r=>r.name.toLowerCase()));
+      storeDirectory.forEach(store=>{
+        const slug=store.store_slug.toLowerCase();
+        if(known.has(slug))return;
+        known.add(slug);
+        rows.push({name:store.store_slug,visits:0,days:Array(30).fill(0),hours:Array.from({length:30},()=>Array(24).fill(0))});
+      });
+      return {...snapshot,byStore:rows};
+    }
+    function loadStoreDirectory(){
+      if(!(window.google&&google.script&&google.script.run))return;
+      const failed=()=>{directoryError=true;if(counterData)$('status').textContent='Visitas al día · listado de tiendas no disponible';};
+      google.script.run.withSuccessHandler(result=>{
+        if(!result||result.version!=='TAKARA_STORE_ADMIN_UI_V1'||!Array.isArray(result.stores)){
+          failed();return;
+        }
+        storeDirectory=result.stores.filter(store=>store&&typeof store.store_slug==='string'&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(store.store_slug));
+        directoryError=false;
+        if(counterData){data=withRegisteredStores(counterData);render();}
+      }).withFailureHandler(failed).getStoreAdminUiBootstrap();
+    }
+    function row(name,count,max){const el=document.createElement('div');el.className='row';const title=document.createElement('span');title.className='row-name';title.textContent=name;const bar=document.createElement('div');bar.className='bar';const fill=document.createElement('div');fill.className='fill';fill.style.width=(max?Math.max(0,Math.min(100,count/max*100)):0)+'%';bar.append(fill);const value=document.createElement('span');value.className='count';value.textContent=format(count);el.append(title,bar,value);return el}
+    function renderList(target,rows){target.replaceChildren();if(!rows.length){const p=document.createElement('p');p.className='empty';p.textContent='No hay visitas para mostrar todavía.';target.append(p);return}const max=Math.max(1,...rows.map(r=>r.visits));rows.forEach(r=>target.append(row(r.name,r.visits,max)))}
+    function dateLabel(date,long){return new Intl.DateTimeFormat('es-ES',{day:'numeric',month:long?'long':'short',year:long?'numeric':undefined,timeZone:'Europe/Madrid'}).format(new Date(date+'T12:00:00Z'))}
+    function series(){const choice=$('trend-channel').value;const store=choice.startsWith('store:')?data.byStore.find(row=>row.name===choice.slice(6)):null;return {name:store?store.name:choice==='web'?'Web Takara':choice==='stores'?'Tiendas':'Todo Takara',days:data.days.map((d,i)=>store?store.days[i]:choice==='web'?d.web:choice==='stores'?d.stores:d.web+d.stores),hours:i=>store?store.hours[i]:choice==='web'?data.days[i].webHours:choice==='stores'?data.days[i].storeHours:data.days[i].webHours.map((n,h)=>n+data.days[i].storeHours[h])}}
+    function drawChart(target,values,names,selected){target.replaceChildren();const max=Math.max(1,...values);values.forEach((n,i)=>{const col=document.createElement('div');col.className='chart-col'+(selected===i?' selected':'');col.title=names[i]+': '+format(n)+' aperturas';const bar=document.createElement('div');bar.className='chart-bar';bar.style.setProperty('--h',(n?Math.max(4,n/max*88):1)+'%');const label=document.createElement('span');label.className='chart-label';label.textContent=selected===i||i===0||i===values.length-1||values.length<=7||i%5===0?names[i].split(' ')[0]:'';col.append(bar,label);target.append(col)});const focus=selected>=0?selected:values.findLastIndex(n=>n>0);if(focus>=0)target.parentElement.scrollLeft=Math.max(0,(focus+1)*target.scrollWidth/values.length-target.parentElement.clientWidth+18)}
+    function renderTrend(){if(!data)return;const channel=$('trend-channel'),day=$('trend-day'),oldChannel=channel.value,oldDay=day.value;channel.querySelectorAll('option[data-store]').forEach(el=>el.remove());data.byStore.forEach(store=>{const option=document.createElement('option');option.value='store:'+store.name;option.textContent='Tienda · '+store.name;option.dataset.store='1';channel.append(option)});if([...channel.options].some(o=>o.value===oldChannel))channel.value=oldChannel;day.replaceChildren();data.days.forEach(d=>{const option=document.createElement('option');option.value=d.date;option.textContent=dateLabel(d.date,true);day.append(option)});day.value=data.days.some(d=>d.date===oldDay)?oldDay:data.today;const trend=series(),range=Number($('trend-range').value),start=data.days.length-range,dayIndex=Math.max(0,data.days.findIndex(d=>d.date===day.value)),daily=trend.days.slice(start),dates=data.days.slice(start).map(d=>dateLabel(d.date,false)),hours=trend.hours(dayIndex),hourNames=hours.map((_,i)=>String(i).padStart(2,'0')+':00');$('day-chart').classList.toggle('day-30',range===30);drawChart($('day-chart'),daily,dates,dayIndex>=start?dayIndex-start:-1);drawChart($('hour-chart'),hours,hourNames,-1);const dayTotal=daily.reduce((a,b)=>a+b,0),hourTotal=hours.reduce((a,b)=>a+b,0);$('day-summary').textContent=trend.name+' · '+format(dayTotal)+' '+(dayTotal===1?'apertura':'aperturas')+' en '+range+' días';$('hour-summary').textContent=trend.name+' · '+format(hourTotal)+' '+(hourTotal===1?'apertura':'aperturas')+' el '+dateLabel(day.value,true);$('day-chart').setAttribute('aria-label',$('day-summary').textContent);$('hour-chart').setAttribute('aria-label',$('hour-summary').textContent);if(data.trendStarted)$('trend-note').textContent='Detalle por día y hora disponible desde el '+dateLabel(data.trendStarted,true)+'. Los totales anteriores permanecen intactos.';else $('trend-note').textContent='El detalle por día y hora comenzará con la próxima visita. Los totales anteriores permanecen intactos.'}
+    function render(){if(!data)return;const term=$('search').value.trim().toLocaleLowerCase('es');renderList($('store-list'),data.byStore.filter(r=>r.name.toLocaleLowerCase('es').includes(term)));renderList($('page-list'),data.byPage.map(r=>({name:labels[r.page],visits:r.visits})).filter(r=>r.visits>0));$('total').textContent=format(data.total);$('web').textContent=$('legend-web').textContent=format(data.web);$('stores').textContent=$('legend-stores').textContent=format(data.stores);const pct=data.total?data.web/data.total*100:0;$('donut').style.setProperty('--web-pct',pct+'%');$('donut').setAttribute('aria-label',Math.round(pct)+'% web, '+Math.round(100-pct)+'% tiendas');$('percent').textContent=Math.round(pct)+'%';if(data.started){const d=new Date(data.started+'T12:00:00');if(!isNaN(d))$('started').textContent=new Intl.DateTimeFormat('es-ES',{day:'numeric',month:'long',year:'numeric'}).format(d)}renderTrend();$('export').disabled=false}
+    function valid(n){return Number.isSafeInteger(n)&&n>=0}
+    function done(){clearTimeout(timeout);pending=false;$('refresh').disabled=false}
+    function fail(message){$('status').textContent=message;$('status-dot').classList.add('error');done()}
+    function acceptSnapshot(next){if(!pending)return;const hours=a=>Array.isArray(a)&&a.length===24&&a.every(valid),days=Array.isArray(next&&next.days)&&next.days.length===30&&next.days.every(d=>d&&/^\d{4}-\d{2}-\d{2}$/.test(d.date)&&valid(d.web)&&valid(d.stores)&&hours(d.webHours)&&hours(d.storeHours)&&d.web===d.webHours.reduce((a,b)=>a+b,0)&&d.stores===d.storeHours.reduce((a,b)=>a+b,0));if(!next||!valid(next.total)||!valid(next.web)||!valid(next.stores)||next.total!==next.web+next.stores||!Array.isArray(next.byStore)||!next.byStore.every(r=>r&&typeof r.name==='string'&&/^[A-Za-z0-9_-]{1,67}$/.test(r.name)&&valid(r.visits)&&Array.isArray(r.days)&&r.days.length===30&&r.days.every(valid)&&Array.isArray(r.hours)&&r.hours.length===30&&r.hours.every(hours))||!Array.isArray(next.byPage)||!next.byPage.every(r=>r&&Object.prototype.hasOwnProperty.call(labels,r.page)&&valid(r.visits))||!days||!/^\d{4}-\d{2}-\d{2}$/.test(next.today)){fail('No se pudieron validar las cifras. Prueba a actualizar.');return}counterData=next;data=withRegisteredStores(next);render();$('status').textContent=directoryError?'Visitas al día · listado de tiendas no disponible':'Datos al día';$('updated').textContent='· Actualizado a las '+new Intl.DateTimeFormat('es-ES',{hour:'2-digit',minute:'2-digit'}).format(new Date());$('status-dot').classList.remove('error');done()};
+    function load(){
+      if(pending)return;
+      pending=true;const id=++requestId;$('refresh').disabled=true;$('status').textContent='Consultando visitas…';
+      const current=()=>pending&&id===requestId;
+      if(!(window.google&&google.script&&google.script.run)){fail('Servicio de consulta no disponible.');return;}
+      timeout=setTimeout(()=>{if(current())fail('La consulta tardó demasiado. Prueba a actualizar.');},20000);
+      google.script.run.withSuccessHandler(next=>{if(current())acceptSnapshot(next);})
+        .withFailureHandler(()=>{if(current())fail('No se pudo consultar el contador. Prueba a actualizar.');})
+        .getStoreAdminUiCounterSnapshot();
+    }
+    $('refresh').addEventListener('click',load);$('search').addEventListener('input',render);['trend-channel','trend-range','trend-day'].forEach(id=>$(id).addEventListener('change',renderTrend));
+    $('export').addEventListener('click',()=>{if(!data)return;const trend=series(),i=data.days.findIndex(d=>d.date===$('trend-day').value),lines=[['Sección','Nombre','Visitas'],['Resumen','Total Takara',data.total],['Resumen','Web Takara',data.web],['Resumen','Tiendas',data.stores],...data.byStore.map(r=>['Tienda',r.name,r.visits]),...data.byPage.map(r=>['Página',labels[r.page],r.visits]),...data.days.map((d,j)=>['Día · '+trend.name,d.date,trend.days[j]]),...trend.hours(i>=0?i:data.days.length-1).map((n,h)=>['Hora · '+trend.name,data.days[i>=0?i:data.days.length-1].date+' '+String(h).padStart(2,'0')+':00',n])];const csv='\ufeff'+lines.map(cols=>cols.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='takara-visitas-'+new Date().toISOString().slice(0,10)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
+    setInterval(()=>{if(!document.hidden)load()},60000);loadStoreDirectory();load();
+  })();
+  </script>
+</body>
+</html>

@@ -134,7 +134,8 @@ def main() -> int:
         "deactivateStoreAdminUiStore",
         "changeStoreLifecycle",
         "window.confirm",
-        "ACTIVE/INACTIVE se gestiona mediante una operación",
+        "client.activateStore(store.store_id)",
+        "client.deactivateStore(store.store_id)",
     ):
         require(marker in ui, f"UI F4E conserva {marker}")
 

@@ -115,6 +115,8 @@ let publicCalls = 0;
 let adminCalls = 0;
 let jsonCalls = 0;
 let adminThrows = false;
+let analyticsCalls = 0;
+let analyticsAuthorized = true;
 
 const publicSentinel = { kind: "public" };
 const adminSentinel = { kind: "admin" };
@@ -135,6 +137,8 @@ const context = {
     }
     return adminSentinel;
   },
+  requireStoreAdminAccess_() { if (!analyticsAuthorized) throw new Error("STORE_ADMIN_FORBIDDEN"); },
+  renderStoreAdminPage_(file, title) { ok(file === "StoreAnalyticsUi", "analytics canonical template"); analyticsCalls++; return {kind:"analytics"}; },
   json_() {
     jsonCalls += 1;
     return errorSentinel;
@@ -172,6 +176,13 @@ result = context.doGet({
 ok(result === publicSentinel, "noncanonical route remains public");
 ok(publicCalls === 3, "noncanonical route calls public");
 
+const beforeAnalytics = publicCalls;
+result = context.doGet({parameter:{route:"store-analytics"}});
+ok(result.kind === "analytics" && analyticsCalls === 1, "authorized analytics renders");
+analyticsAuthorized = false;
+let deniedAnalytics = false;
+try { context.doGet({parameter:{route:"store-analytics"}}); } catch (e) { deniedAnalytics = e.message === "STORE_ADMIN_FORBIDDEN"; }
+ok(deniedAnalytics && analyticsCalls === 1 && publicCalls === beforeAnalytics, "denied analytics never renders or falls through");
 adminThrows = true;
 const publicBeforeDenied = publicCalls;
 const jsonBeforeDenied = jsonCalls;

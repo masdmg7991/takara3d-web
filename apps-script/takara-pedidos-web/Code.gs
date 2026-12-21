@@ -94,6 +94,10 @@ const PRODUCT_RULES_V2 = Object.freeze({
 
 
 function doGet(e) {
+  if (e && e.parameter && e.parameter.route === "store-analytics") {
+    requireStoreAdminAccess_();
+    return renderStoreAdminPage_("StoreAnalyticsUi", "Takara · Estadísticas");
+  }
   if (e && e.parameter && e.parameter.route === "store-admin") {
     return getStoreAdminUiDeploymentOutput_();
   }
@@ -117,6 +121,7 @@ function doPost(e) {
   let contactResponseRequest = null;
   let idPedidoWeb = "";
   let idempotencyExecution = null;
+  let orderPhase = "REQUEST";
 
   try {
     browserResponseRequest = parseOrderBrowserResponseRequest_(e);
@@ -124,10 +129,12 @@ function doPost(e) {
 
     const payload = parsePayload_(e);
     assertOrderBrowserPayloadMatches_(browserResponseRequest, payload);
+    orderPhase = "PAYLOAD";
 
     const tipoSolicitud = texto_(payload.tipo_solicitud).toUpperCase();
 
     if (tipoSolicitud === "CONTACTO_WEB") {
+      orderPhase = "CONTACT";
       if (browserResponseRequest) {
         throw new Error("El ACK de pedido no admite solicitudes de contacto.");
       }
@@ -140,10 +147,13 @@ function doPost(e) {
 
     const now = new Date();
     idPedidoWeb = resolverIdPedidoWeb_(payload, now);
+    orderPhase = "NORMALIZE";
     const pedido = normalizarPedido_(payload);
+    orderPhase = "ATTRIBUTION";
     pedido.attribution = buildAuthoritativeOrderAttribution_(payload);
     pedido.recibido_apps_script_iso = now.toISOString();
 
+    orderPhase = "VALIDATE";
     validarPedido_(pedido);
 
     if (pedido.modo_prueba) {
@@ -174,6 +184,7 @@ function doPost(e) {
       });
     }
 
+    orderPhase = "IDEMPOTENCY";
     assertOrderIdempotencyOrderId_(payload, idPedidoWeb);
     const fingerprint = buildOrderIdempotencyFingerprint_(pedido);
     idempotencyExecution = beginOrderIdempotency_(
@@ -195,6 +206,7 @@ function doPost(e) {
       );
     }
 
+    orderPhase = "MAIL_BUDGET";
     reservePublicSideEffectBudget_(
       "ORDER",
       pedido.cliente.email,
@@ -203,6 +215,7 @@ function doPost(e) {
     );
 
     const token = idempotencyExecution.token;
+    orderPhase = "FULFILLMENT";
     let record = idempotencyExecution.record;
     let foto = record.photo || null;
     let fichaVisual = null;
@@ -358,10 +371,12 @@ function doPost(e) {
 
     return orderBrowserResponseOrJson_(browserResponseRequest, ack);
   } catch (error) {
+    const publicErrorCategory = classifyPublicOrderError_(error, orderPhase);
     const errorPayload = {
       ok: false,
       error: String(error && error.message ? error.message : error),
       error_code: String(error && error.code ? error.code : ""),
+      public_error_category: publicErrorCategory,
       version: CFG.VERSION_PLANTILLA,
       script: CFG.VERSION_SCRIPT
     };
@@ -440,11 +455,6 @@ function parsePayload_(e) {
 
   throw new Error("No se recibieron datos v\u00E1lidos.");
 }
-
-/* ============================================================
-   CONTACTO WEB
-   Implementación en ContactService.gs; Code.gs conserva sólo routing HTTP.
-   ============================================================ */
 
 function generarIdPedidoWeb_(date) {
   const stamp = Utilities.formatDate(date, CFG.TZ, "yyyyMMdd-HHmmss");

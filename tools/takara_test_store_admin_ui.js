@@ -124,7 +124,9 @@ const html = fs.readFileSync(
 for (const marker of [
   "Store Admin",
   "Store Admin",
-  "Buscar por tienda",
+  'aria-label="Buscar tiendas"',
+  'data-store-filter="ACTIVE"',
+  'data-store-filter="INACTIVE"',
   "ACTIVE",
   "INACTIVE",
   "getStoreAdminUiBootstrap",

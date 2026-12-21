@@ -27,7 +27,7 @@ $FulfillmentRel = "apps-script/takara-pedidos-web/OrderFulfillment.gs"
 $FulfillmentPath = Join-Path $Project $FulfillmentRel
 $EmailRel = "apps-script/takara-pedidos-web/OrderEmail.gs"
 $EmailPath = Join-Path $Project $EmailRel
-$ExpectedHash = "D6EEEB103DA04B7B9AFDB9CE4E49FCA6E2CD762B8A0D41A6BF0BAF1FC9261083"
+$ExpectedHash = "B9190A557E9E32D5918050978D934AFFB82D97C8CD0396282E9841121B17B251"
 function Ok($Message) { Write-Host "[OK] $Message" -ForegroundColor Green }
 function Fail($Message) { Write-Host "[ERROR] $Message" -ForegroundColor Red; exit 1 }
 

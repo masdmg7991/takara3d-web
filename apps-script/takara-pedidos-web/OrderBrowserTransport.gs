@@ -63,6 +63,13 @@ function orderBrowserSafeResponse_(request, payload) {
     payload.ok === true &&
     texto_(payload.id_pedido_web).toUpperCase() === request.order_id &&
     texto_(payload.estado).toLowerCase() === "recibido";
+  const category = !accepted && payload && typeof payload.public_error_category === "string"
+    ? payload.public_error_category : "OTHER";
+  const safeMessages = {
+    MEDIA_VALIDATION: "Las imágenes no cumplen los límites del pedido. Revisa su tamaño y formato.",
+    STORE_VALIDATION: "No se pudo validar esta tienda para el pedido. Abre de nuevo su enlace.",
+    MAIL_QUOTA: "El correo de pedidos no está disponible en este momento. No repitas el envío sin comprobar si hay confirmación."
+  };
 
   return {
     version: ORDER_BROWSER_POSTMESSAGE_VERSION,
@@ -74,7 +81,7 @@ function orderBrowserSafeResponse_(request, payload) {
     error: accepted ? "" : "ORDER_NOT_ACCEPTED",
     message: accepted
       ? "Pedido recibido."
-      : "No se pudo confirmar la recepción del pedido."
+      : (safeMessages[category] || "No se pudo confirmar la recepción del pedido.")
   };
 }
 
@@ -104,4 +111,24 @@ function orderBrowserResponseOrJson_(request, payload) {
   return HtmlService
     .createHtmlOutput(html)
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+}
+
+function classifyPublicOrderError_(error, orderPhase) {
+  let publicErrorCategory = "OTHER";
+  if (orderPhase !== "CONTACT") {
+    const knownCode = String(error && error.code || "");
+    const safeCode = /^[A-Z][A-Z0-9_]{0,79}$/.test(knownCode) ? knownCode : "UNCLASSIFIED";
+    const failureText = String(error && error.message || "");
+    publicErrorCategory = /20 MB|Tamaño de foto|foto no válida|imagen no válida/i.test(failureText)
+      ? "MEDIA_VALIDATION"
+      : /^(STORE_|ORDER_STORE_)/.test(safeCode) ||
+          /recogida en tienda|StoreContext|Store Service|Store not found|Store is inactive/i.test(failureText)
+        ? "STORE_VALIDATION"
+      : /^PUBLIC_ABUSE_MAIL_/.test(safeCode) ||
+          /cuota de correo|MAIL_RESERVE|MAIL_QUOTA/i.test(failureText)
+          ? "MAIL_QUOTA"
+          : "OTHER";
+    console.error("[TAKARA_ORDER_REJECT]", JSON.stringify({ phase: orderPhase, code: safeCode, category: publicErrorCategory }));
+  }
+  return publicErrorCategory;
 }

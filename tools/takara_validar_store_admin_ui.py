@@ -60,7 +60,7 @@ def main() -> int:
     )
 
     for marker in (
-        "<h1>Store Admin</h1>",
+        "<h1>Tiendas colaboradoras</h1>",
         "Store Admin",
         'id="stat-total"',
         'id="stat-active"',

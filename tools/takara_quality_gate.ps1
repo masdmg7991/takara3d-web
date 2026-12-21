@@ -222,6 +222,10 @@ if ($env:TAKARA_PLAYWRIGHT_MODULE) {
     if ($LASTEXITCODE -eq 0) { Ok "Configurador de caja y transiciones entre productos" } else { Err "Fallo QA del configurador de caja" }
     node (Join-Path $PSScriptRoot "test_order_items_browser.cjs") 2>&1 | ForEach-Object { Log-Line $_ }
     if ($LASTEXITCODE -eq 0) { Ok "Pedido mixto y correos por artículo en navegador" } else { Err "Fallo QA del pedido mixto" }
+    node (Join-Path $PSScriptRoot "test_store_admin_browser.cjs") 2>&1 | ForEach-Object { Log-Line $_ }
+    if ($LASTEXITCODE -eq 0) { Ok "Store Admin, acciones y regresion responsive" } else { Err "Fallo QA Store Admin" }
+    node (Join-Path $PSScriptRoot "test_counter_admin_browser.cjs") 2>&1 | ForEach-Object { Log-Line $_ }
+    if ($LASTEXITCODE -eq 0) { Ok "Contador privado en navegador" } else { Err "Fallo QA contador privado" }
 } elseif ($Mode -eq "prepush") {
     Err "Prepush requiere TAKARA_PLAYWRIGHT_MODULE para ejecutar la aceptacion 3D en navegador"
 } else {
@@ -229,6 +233,8 @@ if ($env:TAKARA_PLAYWRIGHT_MODULE) {
 }
 node (Join-Path $PSScriptRoot "takara_test_order_items.js") 2>&1 | ForEach-Object { Log-Line $_ }
 if ($LASTEXITCODE -eq 0) { Ok "Pedido V3, archivos por cara, correos e idempotencia" } else { Err "Fallo contrato de pedidos por artículos" }
+node (Join-Path $PSScriptRoot "takara_test_counter_secure.js") 2>&1 | ForEach-Object { Log-Line $_ }
+if ($LASTEXITCODE -eq 0) { Ok "Contador seguro y autorizacion privada" } else { Err "Fallo contrato contador seguro" }
 $ErrorActionPreference = $Old3DErrorActionPreference
 
 if (Test-Path $PedidoPath) {

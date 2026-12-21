@@ -241,7 +241,8 @@ for (const marker of [
   "deactivateStoreAdminUiStore",
   "changeStoreLifecycle",
   "window.confirm",
-  "ACTIVE/INACTIVE se gestiona mediante una operación",
+  "client.activateStore(store.store_id)",
+        "client.deactivateStore(store.store_id)",
 ]) {
   ok(html.includes(marker), "UI F4E contains " + marker);
 }
